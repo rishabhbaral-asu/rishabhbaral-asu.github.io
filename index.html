@@ -54,6 +54,18 @@
         text-decoration: none;
       }
 
+      .text-link {
+        color: var(--asu-maroon);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-weight: 700;
+      }
+
+      .text-link:hover,
+      .text-link:focus-visible {
+        color: var(--umd-red);
+      }
+
       button,
       input,
       textarea {
@@ -736,6 +748,43 @@
         padding-left: 20px;
       }
 
+      .table-wrap {
+        margin: 18px 0 24px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .results-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+      }
+
+      .results-table th,
+      .results-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .results-table thead th {
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .results-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .table-caption {
+        margin: 18px 0 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
       .research-figure {
         overflow: hidden;
         margin: 24px 0;
@@ -916,14 +965,32 @@
                 ACL Findings 2026 publication
               </strong>
               (
-              <em>
-                Moneyball with LLMs
-              </em>
+              <a
+                class="text-link"
+                href="https://arxiv.org/abs/2510.18173"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <em>
+                  Moneyball with LLMs
+                </em>
+              </a>
               ), an
               <strong>
                 accepted ICLR 2027 paper
               </strong>
-              evaluating visual similes in text-to-image models, and two
+              (
+              <a
+                class="text-link"
+                href="https://arxiv.org/abs/2612.39991"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <em>
+                  &ldquo;The Moon that Looks Like a Boat&rdquo;
+                </em>
+              </a>
+              ) evaluating visual similes in text-to-image models, and two
               agentic AI projects: a
               <strong>
                 tool-using LLM agent for URL phishing detection
@@ -1078,9 +1145,9 @@
           <!-- Graduate Research -->
           <div class="band">
             <p class="section-kicker">
-              Graduate research &amp; selected agentic projects
+              Graduate research &amp; selected projects
             </p>
-            <div class="grid two">
+            <div class="grid three">
               <button class="card blue" type="button" data-page-target="project-pitwall">
                 <span class="tagline">
                   Agentic AI Evaluation
@@ -1103,6 +1170,31 @@
                   </span>
                   <span class="chip">
                     Eval-v3
+                  </span>
+                </div>
+              </button>
+              <button class="card gold" type="button" data-page-target="project-masters">
+                <span class="tagline">
+                  Master&rsquo;s Project &bull; Embodied AI &amp; VLMs
+                </span>
+                <h3>
+                  Mind the Gap: Auditing VLMs for OOD Robustness
+                </h3>
+                <p>
+                  Engineered a ~50M-parameter multi-attribute VLM
+                  (ConvNeXt-Tiny, 49 spatial tokens, Homoscedastic MTL) and a
+                  540-frame manually verified OOD probe (Tokyo, Oslo vs. Bay
+                  Area) showing 16.87 pp drop vs. 33.7 pp for a 2B baseline.
+                </p>
+                <div class="chips">
+                  <span class="chip">
+                    VLMs
+                  </span>
+                  <span class="chip">
+                    OOD Robustness
+                  </span>
+                  <span class="chip">
+                    Apple M3 / MPS
                   </span>
                 </div>
               </button>
@@ -1264,7 +1356,17 @@
                     </em>
                     , accepted as a paper at the 15th ICLR (Apr 26&ndash;30,
                     2027), exposing systematic limitations in figurative
-                    language alignment.
+                    language alignment
+                    (
+                    <a
+                      class="text-link"
+                      href="https://arxiv.org/abs/2612.39991"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      arXiv
+                    </a>
+                    ).
                   </li>
                   <li>
                     <strong>
@@ -1276,7 +1378,26 @@
                     </em>
                     , evaluating GPT-4o and Gemini 2.0 Flash for
               sports narrative tabular summarization, numerical consistency,
-              and structured information extraction.
+              and structured information extraction
+                    (
+                    <a
+                      class="text-link"
+                      href="https://arxiv.org/abs/2510.18173"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      arXiv
+                    </a>
+                    &middot;
+                    <a
+                      class="text-link"
+                      href="https://aclanthology.org/2026.findings-acl.2072/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      ACL Anthology
+                    </a>
+                    ).
                   </li>
                   <li>
                     <strong>
@@ -1328,7 +1449,12 @@
               <p>
                 Completed graduate coursework emphasizing artificial intelligence,
           machine learning, computer vision, distributed systems, and
-          large-scale software engineering.
+          large-scale software engineering. Master&rsquo;s project:
+                <em>
+                  Mind the Gap: Auditing Vision-Language Models for OOD
+                  Robustness in Embodied Navigation
+                </em>
+                (April 2026).
               </p>
             </article>
             <article class="experience-card umd">
@@ -1571,6 +1697,129 @@
           </ul>
         </article>
       </section>
+      <section id="project-masters" class="view" data-page hidden>
+        <article class="summary">
+          <div class="summary-nav">
+            <button class="text-button" type="button" data-page-target="portfolio">
+              Back to portfolio
+            </button>
+            <button class="text-button" type="button" data-page-target="home">
+              Home
+            </button>
+          </div>
+          <h1>
+            Mind the Gap: Auditing Vision-Language Models for OOD Robustness in Embodied Navigation
+          </h1>
+          <h2>
+            Master&rsquo;s Project &bull; Arizona State University &bull; April 2026
+          </h2>
+          <p>
+            Audits the geographic robustness of edge-deployable Vision-Language Models (VLMs) for autonomous driving scene understanding across three deterministic attributes&mdash;<strong>Weather</strong>, <strong>Time of Day</strong>, and <strong>Scene Topology</strong>&mdash;formulated as autoregressive sequence generation (JSON output). Compares a lightweight ~50M-parameter multi-attribute VLM trained on North American-centric BDD100K against a zero-shot 2B-parameter baseline across In-Distribution (ID) and geographically Out-of-Distribution (OOD) dashcam domains.
+          </p>
+          <ul>
+            <li>
+              <strong>
+                Edge-Optimized Architecture (~50M Parameters):
+              </strong>
+              Uses a <code>ConvNeXt-Tiny</code> vision backbone (initialized with ImageNet-1K weights) and replaces Global Average Pooling (GAP) with a <strong>49-token spatial projection layer</strong> (flattening the pre-pooled 7&times;7&times;768 feature map via a 2-layer MLP with GELU into <em>d</em><sub>model</sub> = 256) to preserve geometric priors. A compact Transformer decoder uses <strong>block-causal Scaled Dot-Product Attention (SDPA)</strong> (bidirectional over the 49 visual tokens, causal over text tokens), optimized with <strong>Homoscedastic Uncertainty weighting</strong> across all three tasks.
+            </li>
+            <li>
+              <strong>
+                Training &amp; Edge Hardware:
+              </strong>
+              Trained end-to-end on BDD100K natively on consumer edge hardware (Apple Silicon M3 Mac via Metal Performance Shaders / MPS) using AdamW (batch size 64, differential learning rates 1&times;10<sup>&minus;5</sup> backbone / 1&times;10<sup>&minus;4</sup> decoder, cosine annealing with 500-step linear warmup, weight decay 10<sup>&minus;2</sup>).
+            </li>
+            <li>
+              <strong>
+                Diagnostic Probing Dataset:
+              </strong>
+              Evaluated on a <strong>10,000-image BDD100K ID set</strong> plus a curated <strong>540-frame manually annotated probing set</strong> with Laplacian variance filtering (<em>&tau;</em> &lt; 150.0) for motion blur, temporal differencing for ego-motion, bottom 15% cropping to remove UI overlays, and Human-in-the-Loop dual annotation with adjudication (Cohen&rsquo;s <em>&kappa;</em>: <strong>0.83</strong> Weather, <strong>0.91</strong> Time, <strong>0.78</strong> Scene). Uses the San Francisco Bay Area as a held-out ID control and Tokyo and Oslo as strict OOD test beds, while also exploring shifts in New York City and rural U.S. fog/low-visibility scenes.
+            </li>
+          </ul>
+          <p class="table-caption">
+            Table 1: Semantic Exact Match accuracy on ID (10,000-image BDD100K + Bay Area probe) vs. OOD (Tokyo + Oslo). &Delta; denotes absolute accuracy drop.
+          </p>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Params</th>
+                  <th>ID Accuracy</th>
+                  <th>OOD Accuracy</th>
+                  <th>Drop (&Delta;)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Qwen3-VL (Zero-Shot)</td>
+                  <td>2B</td>
+                  <td>69.3%</td>
+                  <td>35.6%</td>
+                  <td>&minus;33.7 pp</td>
+                </tr>
+                <tr>
+                  <td><strong>Custom VLM (Ours)</strong></td>
+                  <td><strong>~50M</strong></td>
+                  <td><strong>68.23 &plusmn; 0.78%</strong></td>
+                  <td><strong>51.36 &plusmn; 2.85%</strong></td>
+                  <td><strong>&minus;16.87 pp</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">
+            Table 2: 2&times;2 ablation on the ID validation set (Strict Exact Match, averaged over 3 random seeds).
+          </p>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Spatial Representation</th>
+                  <th>Loss Weighting</th>
+                  <th>Strict Exact Match (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 Global Token (GAP)</td>
+                  <td>Naive Sum Loss</td>
+                  <td>43.1 &plusmn; 1.4</td>
+                </tr>
+                <tr>
+                  <td>1 Global Token (GAP)</td>
+                  <td>Homoscedastic MTL</td>
+                  <td>51.3 &plusmn; 0.6</td>
+                </tr>
+                <tr>
+                  <td>49 Spatial Tokens</td>
+                  <td>Naive Sum Loss</td>
+                  <td>54.2 &plusmn; 0.9</td>
+                </tr>
+                <tr>
+                  <td><strong>49 Spatial Tokens</strong></td>
+                  <td><strong>Homoscedastic MTL</strong></td>
+                  <td><strong>62.5 &plusmn; 0.1</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>
+              <strong>
+                Mechanistic Failure Analysis (Cross-Attention):
+              </strong>
+              <strong>Oslo (High-Albedo Covariate Shift):</strong> heavy snowfall obfuscates curbs, lanes, and sidewalks, shifting city streets toward featureless expanses misclassified as highways. <strong>Tokyo (Geographic Domain Shift):</strong> dense, diffuse neon signage at night overloads BDD100K&rsquo;s point-source night heuristics, causing &ldquo;daytime&rdquo; predictions during night drives. <strong>Bay Area ID Control (Shortcut Learning):</strong> correct &ldquo;rain&rdquo; predictions attended to active windshield wipers rather than the external environment.
+            </li>
+            <li>
+              <strong>
+                Key Takeaways &amp; Future Work:
+              </strong>
+              Parameter scaling alone (2B zero-shot) does not resolve geographic brittleness, while combining 49 spatial tokens with Homoscedastic MTL delivers a synergistic <strong>+19.4 pp</strong> ablation gain over the GAP + naive-sum baseline. Future work scales the 540-frame diagnostic probe toward larger, per-city geographic stress-testing.
+            </li>
+          </ul>
+        </article>
+      </section>
       <section id="paper-image-metaphors" class="view" data-page hidden>
         <article class="summary">
           <div class="summary-nav">
@@ -1596,12 +1845,43 @@
               Example probe evaluating visual similes in generative models.
             </figcaption>
           </figure>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://arxiv.org/abs/2612.39991"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on arXiv
+            </a>
+            <a
+              class="button"
+              href="https://arxiv.org/pdf/2612.39991"
+              target="_blank"
+              rel="noreferrer"
+            >
+              arXiv PDF
+            </a>
+          </div>
           <ul>
             <li>
               <strong>
                 Publication:
               </strong>
               Accepted Paper, 15th ICLR, Moscone Center, San Francisco, CA (Apr 26&ndash;30, 2027).
+            </li>
+            <li>
+              <strong>
+                arXiv:
+              </strong>
+              <a
+                class="text-link"
+                href="https://arxiv.org/abs/2612.39991"
+                target="_blank"
+                rel="noreferrer"
+              >
+                arXiv:2612.39991
+              </a>
             </li>
             <li>
               <strong>
@@ -1637,12 +1917,52 @@
           <p>
             Contributed to the development and evaluation of LLM-based systems for transforming long-form sports commentary into structured statistical tables.
           </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://arxiv.org/abs/2510.18173"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on arXiv
+            </a>
+            <a
+              class="button"
+              href="https://aclanthology.org/2026.findings-acl.2072/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ACL Anthology
+            </a>
+          </div>
           <ul>
             <li>
               <strong>
                 Publication:
               </strong>
               Accepted as a Findings Paper to 64th ACL, San Diego, CA (Jul 2-7, 2026).
+            </li>
+            <li>
+              <strong>
+                Links:
+              </strong>
+              <a
+                class="text-link"
+                href="https://arxiv.org/abs/2510.18173"
+                target="_blank"
+                rel="noreferrer"
+              >
+                arXiv:2510.18173
+              </a>
+              &middot;
+              <a
+                class="text-link"
+                href="https://aclanthology.org/2026.findings-acl.2072/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                ACL Anthology
+              </a>
             </li>
             <li>
               <strong>
@@ -1918,34 +2238,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var milestones = [
     {
-      title: "ASU Fall Break",
-      label: "October 10–13, 2026",
-      date: "2026-10-10T00:00:00-07:00",
-      year: 2026,
-      month: 9,
-      startDay: 10,
-      endDay: 13,
-      status: "Fall Break begins in"
-    },
-    {
-      title: "ASU Fall 2026 — Last Day of Classes",
-      label: "December 4, 2026",
-      date: "2026-12-04T23:59:59-07:00",
-      year: 2026,
-      month: 11,
-      startDay: 4,
-      endDay: 4,
-      status: "Classes end in"
-    },
-    {
-      title: "ICLR 2027",
-      label: "April 26–30, 2027",
-      date: "2027-04-26T09:00:00-07:00",
+      title: "SFS Job Fair",
+      label: "January 5–7, 2027 • Starts Jan 5 at 10:00 AM ET",
+      date: "2027-01-05T10:00:00-05:00",
       year: 2027,
-      month: 3,
-      startDay: 26,
-      endDay: 30,
-      status: "Conference begins in"
+      month: 0,
+      startDay: 5,
+      endDay: 7,
+      status: "SFS Job Fair begins in"
+    },
+    {
+      title: "Spring Semester 2027",
+      label: "Starts January 11, 2027 at 9:00 AM MT",
+      date: "2027-01-11T09:00:00-07:00",
+      year: 2027,
+      month: 0,
+      startDay: 11,
+      endDay: 11,
+      status: "Spring Semester begins in"
     }
   ];
 
