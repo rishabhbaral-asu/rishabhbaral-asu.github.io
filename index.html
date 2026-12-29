@@ -508,6 +508,13 @@
         color: rgba(255, 255, 255, 0.7);
       }
 
+      .milestone-link {
+        color: var(--asu-gold);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-weight: 700;
+      }
+
       .milestone-layout {
         display: grid;
         grid-template-columns: minmax(240px, 0.6fr) minmax(280px, 1fr);
@@ -1306,13 +1313,16 @@
                 Arizona State University
               </h3>
               <p class="role-line">
-                Graduate Project &amp; Teaching Assistant | Aug 2024 – Present
+                Graduate Projects (MS&ndash;PhD): Aug 2024 &ndash; Present &bull;
+                Graduate Teaching Assistant (Fall 2024, Fall 2025): Through Dec 2025
               </p>
               <p>
-                Conducting research spanning agentic AI security and evaluation,
-                alignment (RSI / TPO), multimodal robustness, healthcare and
-                clinical AI assurance, and distributed systems while leading
-                undergraduate JavaScript laboratory instruction.
+                Conducting graduate research and project work (MS through PhD)
+                spanning agentic AI security and evaluation, alignment
+                (RSI / TPO), multimodal robustness, healthcare and clinical AI
+                assurance, and distributed systems. Previously served as a
+                Graduate Teaching Assistant for undergraduate JavaScript labs
+                through December 2025 (Fall 2024 and Fall 2025).
               </p>
               <div class="note">
                 <h4>
@@ -1412,7 +1422,7 @@
                   </li>
                   <li>
                     <strong>
-                      Instruction:
+                      Instruction (CS Lab Teaching Assistant &bull; Fall 2024, Fall 2025; through Dec 2025):
                     </strong>
                     Led JavaScript laboratory sections, mentored undergraduate
               students, graded technical assignments, and supported
@@ -2251,6 +2261,18 @@ document.addEventListener("DOMContentLoaded", function () {
       startDay: 11,
       endDay: 11,
       status: "Spring Semester begins in"
+    },
+    {
+      title: "ICLR 2027",
+      label: "April 26–30, 2027 • Moscone Center, San Francisco, CA • Starts Apr 26 at 9:00 AM PDT",
+      link: "https://iclr.cc/",
+      linkLabel: "iclr.cc",
+      date: "2027-04-26T09:00:00-07:00",
+      year: 2027,
+      month: 3,
+      startDay: 26,
+      endDay: 30,
+      status: "Conference begins in"
     }
   ];
 
@@ -2365,6 +2387,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
           "<p>" +
             milestone.label +
+            (milestone.link
+              ? ' &bull; <a class="milestone-link" href="' +
+                milestone.link +
+                '" target="_blank" rel="noreferrer">' +
+                (milestone.linkLabel || milestone.link) +
+                "</a>"
+              : "") +
           "</p>" +
 
           '<div class="milestone-layout">' +
