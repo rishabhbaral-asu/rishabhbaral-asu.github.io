@@ -554,7 +554,7 @@
 
       .milestone-status {
         min-height: 22px;
-        margin-top: 12px;
+        margin: 0 0 10px;
         color: rgba(255, 255, 255, 0.82);
         font-weight: 800;
       }
@@ -2400,6 +2400,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "<div>" +
 
+              '<p class="milestone-status">' +
+                milestone.status +
+              "</p>" +
+
               '<div class="countdown">' +
 
                 '<div class="time-box">' +
@@ -2423,10 +2427,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "</div>" +
 
               "</div>" +
-
-              '<p class="milestone-status">' +
-                milestone.status +
-              "</p>" +
 
             "</div>" +
 
