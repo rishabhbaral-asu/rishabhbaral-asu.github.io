@@ -13,6 +13,9 @@
     <link rel="preload" href="states.svg" as="image" />
     <style>
       :root {
+        --accent: #244e7a;
+        --accent-soft: rgba(36, 78, 122, 0.06);
+        --accent-border: rgba(36, 78, 122, 0.22);
         --asu-maroon: #8c1d40;
         --asu-gold: #ffc627;
         --umd-red: #e21833;
@@ -55,7 +58,7 @@
       }
 
       .text-link {
-        color: var(--asu-maroon);
+        color: var(--accent);
         text-decoration: underline;
         text-underline-offset: 2px;
         font-weight: 700;
@@ -63,7 +66,7 @@
 
       .text-link:hover,
       .text-link:focus-visible {
-        color: var(--umd-red);
+        color: #16324f;
       }
 
       button,
@@ -121,7 +124,7 @@
       }
 
       .brand span:last-child {
-        color: var(--asu-maroon);
+        color: var(--accent);
       }
 
       .nav-links {
@@ -145,9 +148,9 @@
       .nav-link:hover,
       .nav-link:focus-visible,
       .nav-link.is-active {
-        border-color: rgba(140, 29, 64, 0.18);
-        color: var(--asu-maroon);
-        background: rgba(140, 29, 64, 0.06);
+        border-color: var(--accent-border);
+        color: var(--accent);
+        background: var(--accent-soft);
         outline: none;
       }
 
@@ -177,10 +180,10 @@
       .eyebrow {
         display: inline-flex;
         align-items: center;
-        border: 1px solid rgba(140, 29, 64, 0.16);
+        border: 1px solid var(--accent-border);
         border-radius: 8px;
-        background: rgba(140, 29, 64, 0.06);
-        color: var(--asu-maroon);
+        background: var(--accent-soft);
+        color: var(--accent);
         padding: 8px 10px;
         font-size: 0.78rem;
         font-weight: 850;
@@ -203,7 +206,7 @@
       }
 
       .accent {
-        color: var(--umd-red);
+        color: var(--accent);
       }
 
       .mobile-break {
@@ -248,14 +251,14 @@
       .button:hover,
       .button:focus-visible {
         transform: translateY(-1px);
-        border-color: rgba(140, 29, 64, 0.4);
+        border-color: rgba(36, 78, 122, 0.45);
         outline: none;
       }
 
       .button.primary {
-        border-color: var(--asu-maroon);
-        background: var(--asu-maroon);
-        color: var(--asu-gold);
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
       }
 
       .button.ghost {
@@ -293,7 +296,7 @@
       }
 
       .visual-caption strong {
-        color: var(--asu-maroon);
+        color: var(--accent);
         font-size: 0.9rem;
       }
 
@@ -320,10 +323,20 @@
       }
 
       .section-kicker {
-        margin-bottom: 9px;
-        color: var(--asu-maroon);
+        margin: 0 0 14px;
+        padding-bottom: 5px;
+        border-bottom: 1.5px solid var(--accent);
+        color: var(--accent);
         font-size: 0.82rem;
         font-weight: 850;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .section-head .section-kicker {
+        border-bottom: 0;
+        padding-bottom: 0;
+        margin-bottom: 8px;
       }
 
       .grid {
@@ -359,13 +372,13 @@
       .card:hover,
       .card:focus-visible {
         transform: translateY(-2px);
-        border-color: rgba(140, 29, 64, 0.26);
+        border-color: var(--accent-border);
         box-shadow: 0 20px 54px rgba(15, 23, 42, 0.09);
         outline: none;
       }
 
       .card.blue {
-        border-left: 5px solid var(--blue);
+        border-left: 5px solid var(--accent);
       }
 
       .card.teal {
@@ -377,11 +390,107 @@
       }
 
       .card.maroon {
-        border-left: 5px solid var(--asu-maroon);
+        border-left: 5px solid var(--accent);
       }
 
       .card.red {
-        border-left: 5px solid var(--umd-red);
+        border-left: 5px solid #64748b;
+      }
+
+      .card-abstract {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 6px 6px 0;
+        background: var(--surface);
+        color: #334155;
+        font-size: 0.82rem;
+        line-height: 1.55;
+      }
+
+      .card-abstract strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 850;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .summary-abstract {
+        margin: 18px 0 22px;
+        padding: 14px 16px;
+        border-left: 4px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        background: var(--surface);
+        color: #334155;
+        font-size: 0.94rem;
+        line-height: 1.65;
+      }
+
+      .summary-abstract strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 850;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .skills-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        padding: 18px 22px;
+        box-shadow: 0 14px 44px rgba(15, 23, 42, 0.04);
+      }
+
+      .skills-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .skills-table th,
+      .skills-table td {
+        padding: 6px 0;
+        vertical-align: top;
+        text-align: left;
+      }
+
+      .skills-table th {
+        width: 210px;
+        padding-right: 16px;
+        color: var(--accent);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .skills-table td {
+        color: #475569;
+      }
+
+      @media (max-width: 640px) {
+        .skills-table,
+        .skills-table tbody,
+        .skills-table tr,
+        .skills-table th,
+        .skills-table td {
+          display: block;
+          width: 100%;
+        }
+
+        .skills-table th {
+          padding: 8px 0 2px;
+          white-space: normal;
+        }
+
+        .skills-table td {
+          padding: 0 0 8px;
+        }
       }
 
       .tagline {
@@ -424,7 +533,7 @@
       }
 
       .muted-title {
-        color: #667085;
+        color: var(--accent);
       }
 
       .timeline {
@@ -434,7 +543,7 @@
 
       .experience-card {
         border: 1px solid var(--line);
-        border-left: 6px solid var(--asu-maroon);
+        border-left: 6px solid var(--accent);
         border-radius: 8px;
         background: var(--paper);
         padding: 28px;
@@ -450,7 +559,7 @@
       }
 
       .role-line {
-        color: var(--asu-maroon);
+        color: var(--accent);
         font-size: 0.84rem;
         font-weight: 850;
       }
@@ -466,15 +575,15 @@
 
       .note {
         margin-top: 18px;
-        border: 1px solid rgba(140, 29, 64, 0.16);
+        border: 1px solid var(--accent-border);
         border-radius: 8px;
-        background: rgba(140, 29, 64, 0.05);
+        background: var(--accent-soft);
         padding: 18px;
       }
 
       .note h4 {
         margin: 0 0 8px;
-        color: var(--asu-maroon);
+        color: var(--accent);
       }
 
       .list {
@@ -691,7 +800,7 @@
 
       .method strong {
         display: block;
-        color: var(--asu-maroon);
+        color: var(--accent);
         font-size: 0.82rem;
       }
 
@@ -728,7 +837,7 @@
 
       .text-button:hover,
       .text-button:focus-visible {
-        color: var(--asu-maroon);
+        color: var(--accent);
         outline: none;
       }
 
@@ -741,7 +850,7 @@
 
       .summary h2 {
         margin: 28px 0 10px;
-        color: var(--asu-maroon);
+        color: var(--accent);
         font-size: 1.28rem;
       }
 
@@ -1052,7 +1161,7 @@
           <div class="section-head">
             <div>
               <p class="section-kicker">
-                Current projects
+                Aligned with resume
               </p>
               <h1>
                 Portfolio
@@ -1062,117 +1171,160 @@
               Back to home
             </button>
           </div>
+          <!-- Past Projects (Published) -->
+          <p class="section-kicker">
+            Past Projects (Published)
+          </p>
           <div class="grid two">
-            <!-- URL Phishing Detection -->
-            <button class="card blue" type="button" data-page-target="paper-phishing">
+            <!-- Visual Simile Generation -->
+            <button class="card blue" type="button" data-page-target="paper-image-metaphors">
               <span class="tagline">
-                Manuscript in Preparation • Agentic AI Security
+                May 2026 &bull; Accepted Paper, 15th ICLR
               </span>
               <h3>
-                Developing an LLM-Based Agent for URL Phishing Detection
+                &ldquo;The Moon that Looks Like a Boat&rdquo;: Evaluating Visual Similes in T2I Models
               </h3>
               <p>
-                Formulated phishing detection as sequential active evidence
-                acquisition across 6 offline security families over 413,030
-                canonical URLs. Diagnosed stopping errors via 884 counterfactual
-                branches and built a bounded RSI loop plus trajectory preference
-                optimization (TPO) for policy adaptation.
+                Y. Luo, R. Baral*, S. Mukhopadhyay*, Y. Yang, C. Baral &bull;
+                Accepted Paper, 15th ICLR, San Francisco, CA; Apr 26&ndash;30, 2027.
               </p>
+              <div class="card-abstract">
+                <strong>Abstract</strong>
+                When a text-to-image (T2I) model is asked for &ldquo;a curved moon&rdquo;, it will draw a crescent with ease. However, when it is prompted with a simile such as &ldquo;a moon that looks like a boat&rdquo;, it often draws a plain boat, a moon beside a boat, a full moon, or a moon with apparent masts and sails. This is because what &ldquo;looks like&rdquo; implicates shifts with every pair of things being compared to in the prompt, e.g., a moon that resembles a boat takes a boat&rsquo;s curve, while a cherry that resembles a ruby takes a ruby&rsquo;s color. To bridge this gap, we formalize the Visual Simile Generation (VSG) task: given a simile in the form of &ldquo;A that look(s) like B&rdquo;, a T2I model must (1) install A as the dominant subject, (2) identify and transfer the implicated attribute from the comparison object B onto A, and (3) render no concrete features of B literally. We curate VSG-Bench, consisting of 549 simile prompts spanning 13 resemblance relations over four axes. At evaluation, each prompt licenses the one attribute of B a generation is expected to transfer, and names the concrete features of B it must leave out. We also establish the composite CanonScore metric, which scores a generation on each of the three requirements separately: CS<sub>anchor</sub> for the subject, CS<sub>resem</sub> for the transferred attribute, and CS<sub>bound</sub> for staying clear of B&rsquo;s concrete features. We benchmark 16 recent T2I systems spanning various architectures. We find no current T2I system can satisfy all three requirements simultaneously. More significantly, corroborated by human raters, our full paradigm effectively exposes the resemblance-literalization tradeoff: the T2I systems conveying the intended resemblance attribute best are also the ones literalizing the most of the comparison objects.
+              </div>
               <div class="chips">
                 <span class="chip">
-                  Agentic AI
+                  May 2026
                 </span>
                 <span class="chip">
-                  RSI &amp; TPO
+                  ICLR 2027
                 </span>
                 <span class="chip">
-                  Cybersecurity
+                  arXiv:2612.39991
                 </span>
               </div>
             </button>
-            <!-- PITWALL -->
-            <button class="card teal" type="button" data-page-target="project-pitwall">
+            <!-- Moneyball -->
+            <button class="card blue" type="button" data-page-target="paper-moneyball">
               <span class="tagline">
-                Agentic AI Evaluation
+                Jan 2026 &bull; Findings Paper, 64th ACL
               </span>
               <h3>
-                PITWALL: Real-Time F1 Race-Strategy Agent
+                Moneyball with LLMs: Analyzing Tabular Summarization in Sports Narratives
               </h3>
               <p>
-                Built the tool layer, ASU RC Voyager LLM backend
-                (qwen3-30b-a3b), interactive bird&rsquo;s-eye race demo, and
-                first poster for a bounded (&le; 10-step) race-strategy agent
-                evaluated without hindsight under a dual-simulator contract.
+                R. Upadhyay, R. Baral*, N. Ahuja*, V. Gupta &bull;
+                Accepted as Findings Paper, 64th ACL, San Diego, CA; Jul 2&ndash;7, 2026.
               </p>
+              <div class="card-abstract">
+                <strong>Abstract</strong>
+                Large language model (LLM) approaches to tabular summarization rely on extensive prompt engineering, decomposition pipelines, or entity-level intermediate representations to achieve strong performance. While effective, these strategies are computationally expensive and offer limited insight into how well models maintain state over long, evolving narratives. We introduce SporTabSet, a diagnostic benchmark for long-context tabular summarization across two complementary sports domains that require tracking multiple entities and aggregating statistics under domain-specific rules. Using SporTabSet, we systematically evaluate decomposition-based strategies across several long context LLMs. Results show that although decomposition substantially improves accuracy and numerical fidelity, gains stem mainly from dissecting multi-entity interference rather than improved local arithmetic. Robustness experiments further reveal high sensitivity to surface-level cues with structured failures, including hallucination, omission, and role confusion. Together, these findings identify consistent multi-entity memory as a key bottleneck in long-context table generation, motivating diagnostic evaluation as a prerequisite for scalable, efficient, and reliable tabular summarization models.
+              </div>
               <div class="chips">
                 <span class="chip">
-                  Tool-Using Agents
+                  Jan 2026
                 </span>
                 <span class="chip">
-                  Voyager API
+                  ACL Findings 2026
                 </span>
                 <span class="chip">
-                  Eval-v3
+                  arXiv:2510.18173
                 </span>
               </div>
             </button>
           </div>
-          <!-- Past Projects (Published) -->
+          <!-- Technical Skills -->
           <div class="band">
             <p class="section-kicker">
-              Past projects (published)
+              Technical Skills
+            </p>
+            <div class="skills-panel">
+              <table class="skills-table">
+                <tbody>
+                  <tr>
+                    <th>Languages</th>
+                    <td>Python, Java, JavaScript, C, C#, Rust, Kotlin, SQL, OCaml, R, MATLAB</td>
+                  </tr>
+                  <tr>
+                    <th>Agentic AI &amp; Alignment</th>
+                    <td>Tool-Using Agentic Systems, Recursive Self-Improvement (RSI), Trajectory Preference Optimization (TPO), LLM Evaluation, Multi-Entity Reasoning</td>
+                  </tr>
+                  <tr>
+                    <th>ML &amp; CV Frameworks</th>
+                    <td>PyTorch, torchvision, Scikit-learn, NumPy, SciPy, Pandas, OpenCV; Deep Learning, Semi-Supervised, Multi-Task, &amp; Transfer Learning; ResNet-18/50, U-Net, ViTs, RAD-DINO</td>
+                  </tr>
+                  <tr>
+                    <th>Security &amp; Systems</th>
+                    <td>URL Phishing Investigation (DNS, RDAP, TLS, IP), Information Assurance, Distributed Hash Tables (DHT), Counterfactual &amp; Paired McNemar Evaluation, Slurm (ASU Sol), Secret-Free API Config (<code>.env</code>)</td>
+                  </tr>
+                  <tr>
+                    <th>Medical &amp; Geospatial</th>
+                    <td>DICOM, pydicom, MIMIC-CXR, MedMNIST, TBX11K, QGIS, ArcGIS, GDAL, FastF1, OpenF1</td>
+                  </tr>
+                  <tr>
+                    <th>Developer Tools</th>
+                    <td>CUDA, Git, pytest, PyYAML, MongoDB, ImageMagick, VS Code, Android Studio</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Current Projects -->
+          <div class="band">
+            <p class="section-kicker">
+              Current Projects
             </p>
             <div class="grid two">
-              <!-- Visual Simile Generation -->
-              <button class="card gold" type="button" data-page-target="paper-image-metaphors">
+              <!-- URL Phishing Detection -->
+              <button class="card blue" type="button" data-page-target="paper-phishing">
                 <span class="tagline">
-                  May 2026 &bull; Accepted Paper, 15th ICLR
+                  Manuscript in Preparation &bull; Agentic AI Security
                 </span>
                 <h3>
-                  &ldquo;The Moon that Looks Like a Boat&rdquo;: Visual Similes in T2I Models
+                  Developing an LLM-Based Agent for URL Phishing Detection
                 </h3>
                 <p>
-                  Evaluated state-of-the-art Text-to-Image (T2I) models on
-                  comprehending and generating visual similes, exposing systematic
-                  limitations in figurative language alignment. Accepted to the
-                  <strong>
-                    15th ICLR (Apr 26&ndash;30, 2027, San Francisco, CA)
-                  </strong>
-                  .
+                  Formulated phishing detection as sequential active evidence
+                  acquisition across 6 offline security families over 413,030
+                  canonical URLs. Diagnosed stopping errors via 884 counterfactual
+                  branches and built a bounded RSI loop plus trajectory preference
+                  optimization (TPO) for policy adaptation.
                 </p>
                 <div class="chips">
                   <span class="chip">
-                    May 2026
+                    Agentic AI
                   </span>
                   <span class="chip">
-                    Computer Vision
+                    RSI &amp; TPO
+                  </span>
+                  <span class="chip">
+                    Cybersecurity
                   </span>
                 </div>
               </button>
-              <!-- Moneyball -->
-              <button class="card teal" type="button" data-page-target="paper-moneyball">
+              <!-- PITWALL -->
+              <button class="card teal" type="button" data-page-target="project-pitwall">
                 <span class="tagline">
-                  Jan 2026 &bull; Findings Paper, 64th ACL
+                  Agentic AI Evaluation
                 </span>
                 <h3>
-                  Moneyball with LLMs
+                  PITWALL: Real-Time F1 Race-Strategy Agent
                 </h3>
                 <p>
-                  Evaluated GPT-4o and Gemini 2.0 Flash on converting long-form
-                  sports narratives into structured statistical tables, assessing
-                  multi-entity reasoning, numerical consistency, and table
-                  generation robustness. Accepted to the
-                  <strong>
-                    64th ACL (Findings)
-                  </strong>
-                  .
+                  Built the tool layer, ASU RC Voyager LLM backend
+                  (qwen3-30b-a3b), interactive bird&rsquo;s-eye race demo, and
+                  first poster for a bounded (&le; 10-step) race-strategy agent
+                  evaluated without hindsight under a dual-simulator contract.
                 </p>
                 <div class="chips">
                   <span class="chip">
-                    Jan 2026
+                    Tool-Using Agents
                   </span>
                   <span class="chip">
-                    Tabular NLP
+                    Voyager API
+                  </span>
+                  <span class="chip">
+                    Eval-v3
                   </span>
                 </div>
               </button>
@@ -1180,23 +1332,21 @@
           </div>
           <!-- Past Projects (Unpublished) -->
           <div class="band">
-            <p class="section-kicker muted-title">
-              Past projects (unpublished)
+            <p class="section-kicker">
+              Past Projects (Unpublished)
             </p>
             <div class="grid two">
               <button class="card gold" type="button" data-page-target="project-masters">
                 <span class="tagline">
-                  Master&rsquo;s Project &bull; Embodied AI &amp; VLMs
+                  Master&rsquo;s Project &bull; Unsubmitted Manuscript (Apr 2026)
                 </span>
                 <h3>
-                  Mind the Gap: Auditing VLMs for OOD Robustness
+                  Mind the Gap: Auditing Vision-Language Models for OOD Robustness in Embodied Navigation
                 </h3>
-                <p>
-                  Engineered a ~50M-parameter multi-attribute VLM
-                  (ConvNeXt-Tiny, 49 spatial tokens, Homoscedastic MTL) and a
-                  540-frame manually verified OOD probe (Tokyo, Oslo vs. Bay
-                  Area) showing 16.87 pp drop vs. 33.7 pp for a 2B baseline.
-                </p>
+                <div class="card-abstract">
+                  <strong>Abstract</strong>
+                  Vision-Language Models (VLMs) are increasingly used for autonomous driving, yet their ability to generalize to new geographic regions remains understudied. Most edge-deployable VLMs are trained on North American data, creating potential safety risks in diverse global environments. In this paper, we audit these vulnerabilities by developing a lightweight (~50M parameter) multi-attribute VLM trained on the BDD100K dataset. We evaluate its performance on a 10,000-image In-Distribution (ID) set and a manually annotated 540-frame Out-of-Distribution (OOD) set featuring dashcam footage from Tokyo and Oslo. To ensure structural robustness, our model utilizes a 49-token spatial projection layer and Homoscedastic Uncertainty weighting for task balancing. While the model achieves 68.23% accuracy on ID data, accuracy drops by 16.87 percentage points on OOD geographic data. Notably, a 2B-parameter baseline (Qwen3-VL) exhibits a larger 33.7 point drop, suggesting that scaling alone does not resolve geographic bias. Analysis of cross-attention maps reveals that these failures stem from &ldquo;shortcut learning&rdquo;&mdash;such as a reliance on region-specific infrastructure&mdash;and covariate shifts like snow-covered roads. Our results highlight the need for geographic stress-testing in embodied AI systems.
+                </div>
                 <div class="chips">
                   <span class="chip">
                     VLMs
@@ -1209,7 +1359,7 @@
                   </span>
                 </div>
               </button>
-              <button class="card maroon" type="button" data-page-target="mtl-perception">
+              <button class="card blue" type="button" data-page-target="mtl-perception">
                 <span class="tagline">
                   Medical AI
                 </span>
@@ -1233,33 +1383,6 @@
                     Medical AI
                   </span>
                 </div>
-              </button>
-              <button class="card red" type="button" data-page-target="undergrad-caml">
-                <span class="tagline">
-                  Functional languages &amp; compilers
-                </span>
-                <h3>
-                  MicroCaml &mdash; Language Interpreter &amp; Formal Parsing
-                </h3>
-                <p>
-                  Engineered a functional OCaml sublanguage pipeline featuring a
-                  custom lexer, AST parser, and interpreter supporting
-                  higher-order functions, plus a regex engine simulation and
-                  tree-based database system.
-                </p>
-              </button>
-              <button class="card red" type="button" data-page-target="undergrad-satellite">
-                <span class="tagline">
-                  GIS &amp; Multi-spectral
-                </span>
-                <h3>
-                  GIS &amp; Remote Sensing Spatial Analysis
-                </h3>
-                <p>
-                  Processed multi-spectral Landsat-8 and Sentinel-2 imagery in
-                  QGIS, visualized Hurricane Idalia from NOAA GOES-16E imagery,
-                  and analyzed California wildfire impacts in ArcGIS.
-                </p>
               </button>
               <button class="card red" type="button" data-page-target="undergrad-ai">
                 <span class="tagline">
@@ -1289,6 +1412,33 @@
                   order-processing web app.
                 </p>
               </button>
+              <button class="card red" type="button" data-page-target="undergrad-caml">
+                <span class="tagline">
+                  Functional languages &amp; compilers
+                </span>
+                <h3>
+                  MicroCaml &mdash; Language Interpreter &amp; Formal Parsing
+                </h3>
+                <p>
+                  Engineered a functional OCaml sublanguage pipeline featuring a
+                  custom lexer, AST parser, and interpreter supporting
+                  higher-order functions, plus a regex engine simulation and
+                  tree-based database system.
+                </p>
+              </button>
+              <button class="card red" type="button" data-page-target="undergrad-satellite">
+                <span class="tagline">
+                  GIS &amp; Multi-spectral
+                </span>
+                <h3>
+                  GIS &amp; Remote Sensing Spatial Analysis
+                </h3>
+                <p>
+                  Processed multi-spectral Landsat-8 and Sentinel-2 imagery in
+                  QGIS, visualized Hurricane Idalia from NOAA GOES-16E imagery,
+                  and analyzed California wildfire impacts in ArcGIS.
+                </p>
+              </button>
             </div>
           </div>
         </div>
@@ -1309,6 +1459,99 @@
             </button>
           </div>
           <div class="timeline">
+            <p class="section-kicker">
+              Education
+            </p>
+            <article class="experience-card">
+              <h3>
+                Arizona State University
+              </h3>
+              <p class="role-line">
+                Doctor of Philosophy in Computer Science &bull; Expected Dec 2029
+              </p>
+              <p>
+                Researching agentic AI security and evaluation, alignment
+                (RSI &amp; TPO), multimodal robustness, healthcare and clinical
+                AI assurance, and distributed safety-critical systems.
+              </p>
+            </article>
+            <article class="experience-card">
+              <h3>
+                Arizona State University
+              </h3>
+              <p class="role-line">
+                Master of Science in Computer Science &bull; May 2026
+              </p>
+              <p>
+                Completed graduate coursework emphasizing artificial intelligence,
+          machine learning, computer vision, distributed systems, and
+          large-scale software engineering. Master&rsquo;s project:
+                <em>
+                  Mind the Gap: Auditing Vision-Language Models for OOD
+                  Robustness in Embodied Navigation
+                </em>
+                (April 2026; unsubmitted manuscript).
+              </p>
+            </article>
+            <article class="experience-card umd">
+              <h3>
+                University of Maryland
+              </h3>
+              <p class="role-line">
+                Bachelor of Science in Computer Science &bull; May 2024
+              </p>
+              <p>
+                Built a strong foundation in algorithms, programming languages,
+          software engineering, operating systems, artificial intelligence,
+          and computer systems through extensive project-based coursework.
+              </p>
+            </article>
+            <p class="section-kicker" style="margin-top: 24px;">
+              Experience (Teaching Assistant &amp; Graduate Class Projects)
+            </p>
+            <article class="experience-card">
+              <h3>
+                Arizona State University
+              </h3>
+              <p class="role-line">
+                Graduate Teaching Assistant (Fall 2024, Fall 2025: Aug 2024 &ndash; Dec 2025) &bull;
+                Graduate Class Projects (MS: Aug 2024 &ndash; May 2026)
+              </p>
+              <div class="note">
+                <h4>
+                  Instruction &amp; Graduate Class Projects
+                </h4>
+                <ul class="list">
+                  <li>
+                    <strong>
+                      Instruction (CS Lab Teaching Assistant &bull; Fall 2024, Fall 2025; through Dec 2025):
+                    </strong>
+                    Led JavaScript laboratory sections, mentored undergraduate
+              students, graded technical assignments, and supported
+              full-stack software development coursework.
+                  </li>
+                  <li>
+                    <strong>
+                      Cybersecurity &amp; Information Assurance (Grad Class Project):
+                    </strong>
+                    Applied AI and machine learning techniques to analyze healthcare
+              information assurance, system integrity, and security-oriented
+              evaluation methodologies.
+                  </li>
+                  <li>
+                    <strong>
+                      Distributed Systems (Grad Class Project):
+                    </strong>
+                    Architected a Distributed Hash Table (DHT) in Python for
+              distributed storage and efficient retrieval of NOAA weather
+              records.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <p class="section-kicker" style="margin-top: 24px;">
+              Research Projects Summary
+            </p>
             <article class="experience-card">
               <h3>
                 Arizona State University
@@ -1324,29 +1567,9 @@
               </p>
               <div class="note">
                 <h4>
-                  Current &amp; Past Research Projects
+                  Published &amp; Current Research Projects
                 </h4>
                 <ul class="list">
-                  <li>
-                    <strong>
-                      Agentic AI Security (URL Phishing Detection &bull; Current):
-                    </strong>
-                    Developing an LLM-based agent formulating phishing detection
-                    as sequential active evidence acquisition across 6 offline
-                    security families and 413,030 canonical URLs, combining
-                    counterfactual trajectory diagnosis, bounded RSI, and
-                    trajectory preference optimization (TPO).
-                  </li>
-                  <li>
-                    <strong>
-                      Agentic AI Evaluation (PITWALL &bull; Current):
-                    </strong>
-                    Built the tool layer, ASU RC Voyager LLM backend
-                    (<code>qwen3-30b-a3b</code>), evaluation configurations,
-                    interactive bird&rsquo;s-eye race demo, and first poster for
-                    a real-time F1 race-strategy agent evaluated without
-                    hindsight under a belief-vs.-world dual simulator.
-                  </li>
                   <li>
                     <strong>
                       Multimodal AI (May 2026 &bull; Published):
@@ -1401,92 +1624,28 @@
                     </a>
                     ).
                   </li>
-                </ul>
-              </div>
-            </article>
-            <article class="experience-card">
-              <h3>
-                Arizona State University
-              </h3>
-              <p class="role-line">
-                Graduate Teaching Assistant (Fall 2024, Fall 2025: Aug 2024 &ndash; Dec 2025) &bull;
-                Graduate Class Projects (MS: Aug 2024 &ndash; May 2026)
-              </p>
-              <div class="note">
-                <h4>
-                  Instruction &amp; Graduate Class Projects
-                </h4>
-                <ul class="list">
                   <li>
                     <strong>
-                      Instruction (CS Lab Teaching Assistant &bull; Fall 2024, Fall 2025; through Dec 2025):
+                      Agentic AI Security (URL Phishing Detection &bull; Current):
                     </strong>
-                    Led JavaScript laboratory sections, mentored undergraduate
-              students, graded technical assignments, and supported
-              full-stack software development coursework.
+                    Developing an LLM-based agent formulating phishing detection
+                    as sequential active evidence acquisition across 6 offline
+                    security families and 413,030 canonical URLs, combining
+                    counterfactual trajectory diagnosis, bounded RSI, and
+                    trajectory preference optimization (TPO).
                   </li>
                   <li>
                     <strong>
-                      Cybersecurity &amp; Information Assurance (Grad Class Project):
+                      Agentic AI Evaluation (PITWALL &bull; Current):
                     </strong>
-                    Applied AI and machine learning techniques to analyze healthcare
-              information assurance, system integrity, and security-oriented
-              evaluation methodologies.
-                  </li>
-                  <li>
-                    <strong>
-                      Distributed Systems (Grad Class Project):
-                    </strong>
-                    Architected a Distributed Hash Table (DHT) in Python for
-              distributed storage and efficient retrieval of NOAA weather
-              records.
+                    Built the tool layer, ASU RC Voyager LLM backend
+                    (<code>qwen3-30b-a3b</code>), evaluation configurations,
+                    interactive bird&rsquo;s-eye race demo, and first poster for
+                    a real-time F1 race-strategy agent evaluated without
+                    hindsight under a belief-vs.-world dual simulator.
                   </li>
                 </ul>
               </div>
-            </article>
-            <article class="experience-card">
-              <h3>
-                Arizona State University
-              </h3>
-              <p class="role-line">
-                Doctor of Philosophy in Computer Science • Expected Dec 2029
-              </p>
-              <p>
-                Researching agentic AI security and evaluation, alignment
-                (RSI &amp; TPO), multimodal robustness, healthcare and clinical
-                AI assurance, and distributed safety-critical systems.
-              </p>
-            </article>
-            <article class="experience-card">
-              <h3>
-                Arizona State University
-              </h3>
-              <p class="role-line">
-                Master of Science in Computer Science • May 2026
-              </p>
-              <p>
-                Completed graduate coursework emphasizing artificial intelligence,
-          machine learning, computer vision, distributed systems, and
-          large-scale software engineering. Master&rsquo;s project:
-                <em>
-                  Mind the Gap: Auditing Vision-Language Models for OOD
-                  Robustness in Embodied Navigation
-                </em>
-                (April 2026).
-              </p>
-            </article>
-            <article class="experience-card umd">
-              <h3>
-                University of Maryland
-              </h3>
-              <p class="role-line">
-                Bachelor of Science in Computer Science • May 2024
-              </p>
-              <p>
-                Built a strong foundation in algorithms, programming languages,
-          software engineering, operating systems, artificial intelligence,
-          and computer systems through extensive project-based coursework.
-              </p>
             </article>
           </div>
         </div>
@@ -1729,8 +1888,12 @@
             Mind the Gap: Auditing Vision-Language Models for OOD Robustness in Embodied Navigation
           </h1>
           <h2>
-            Master&rsquo;s Project &bull; Arizona State University &bull; April 2026
+            Master&rsquo;s Project &bull; Unsubmitted Manuscript &bull; Arizona State University &bull; April 2026
           </h2>
+          <div class="summary-abstract">
+            <strong>Abstract</strong>
+            Vision-Language Models (VLMs) are increasingly used for autonomous driving, yet their ability to generalize to new geographic regions remains understudied. Most edge-deployable VLMs are trained on North American data, creating potential safety risks in diverse global environments. In this paper, we audit these vulnerabilities by developing a lightweight (~50M parameter) multi-attribute VLM trained on the BDD100K dataset. We evaluate its performance on a 10,000-image In-Distribution (ID) set and a manually annotated 540-frame Out-of-Distribution (OOD) set featuring dashcam footage from Tokyo and Oslo. To ensure structural robustness, our model utilizes a 49-token spatial projection layer and Homoscedastic Uncertainty weighting for task balancing. While the model achieves 68.23% accuracy on ID data, accuracy drops by 16.87 percentage points on OOD geographic data. Notably, a 2B-parameter baseline (Qwen3-VL) exhibits a larger 33.7 point drop, suggesting that scaling alone does not resolve geographic bias. Analysis of cross-attention maps reveals that these failures stem from &ldquo;shortcut learning&rdquo;&mdash;such as a reliance on region-specific infrastructure&mdash;and covariate shifts like snow-covered roads. Our results highlight the need for geographic stress-testing in embodied AI systems.
+          </div>
           <p>
             Audits the geographic robustness of edge-deployable Vision-Language Models (VLMs) for autonomous driving scene understanding across three deterministic attributes&mdash;<strong>Weather</strong>, <strong>Time of Day</strong>, and <strong>Scene Topology</strong>&mdash;formulated as autoregressive sequence generation (JSON output). Compares a lightweight ~50M-parameter multi-attribute VLM trained on North American-centric BDD100K against a zero-shot 2B-parameter baseline across In-Distribution (ID) and geographically Out-of-Distribution (OOD) dashcam domains.
           </p>
@@ -1854,6 +2017,10 @@
           <h2>
             Evaluating Visual Similes in T2I Models
           </h2>
+          <div class="summary-abstract">
+            <strong>Abstract</strong>
+            When a text-to-image (T2I) model is asked for &ldquo;a curved moon&rdquo;, it will draw a crescent with ease. However, when it is prompted with a simile such as &ldquo;a moon that looks like a boat&rdquo;, it often draws a plain boat, a moon beside a boat, a full moon, or a moon with apparent masts and sails. This is because what &ldquo;looks like&rdquo; implicates shifts with every pair of things being compared to in the prompt, e.g., a moon that resembles a boat takes a boat&rsquo;s curve, while a cherry that resembles a ruby takes a ruby&rsquo;s color. To bridge this gap, we formalize the Visual Simile Generation (VSG) task: given a simile in the form of &ldquo;A that look(s) like B&rdquo;, a T2I model must (1) install A as the dominant subject, (2) identify and transfer the implicated attribute from the comparison object B onto A, and (3) render no concrete features of B literally. We curate VSG-Bench, consisting of 549 simile prompts spanning 13 resemblance relations over four axes. At evaluation, each prompt licenses the one attribute of B a generation is expected to transfer, and names the concrete features of B it must leave out. We also establish the composite CanonScore metric, which scores a generation on each of the three requirements separately: CS<sub>anchor</sub> for the subject, CS<sub>resem</sub> for the transferred attribute, and CS<sub>bound</sub> for staying clear of B&rsquo;s concrete features. We benchmark 16 recent T2I systems spanning various architectures. We find no current T2I system can satisfy all three requirements simultaneously. More significantly, corroborated by human raters, our full paradigm effectively exposes the resemblance-literalization tradeoff: the T2I systems conveying the intended resemblance attribute best are also the ones literalizing the most of the comparison objects.
+          </div>
           <p>
             This research evaluates state-of-the-art Text-to-Image (T2I) models on their ability to comprehend and generate visual similes, highlighting current limitations in figurative language alignment.
           </p>
@@ -1932,6 +2099,10 @@
           <h2>
             Analyzing Tabular Summarization in Sports Narratives
           </h2>
+          <div class="summary-abstract">
+            <strong>Abstract</strong>
+            Large language model (LLM) approaches to tabular summarization rely on extensive prompt engineering, decomposition pipelines, or entity-level intermediate representations to achieve strong performance. While effective, these strategies are computationally expensive and offer limited insight into how well models maintain state over long, evolving narratives. We introduce SporTabSet, a diagnostic benchmark for long-context tabular summarization across two complementary sports domains that require tracking multiple entities and aggregating statistics under domain-specific rules. Using SporTabSet, we systematically evaluate decomposition-based strategies across several long context LLMs. Results show that although decomposition substantially improves accuracy and numerical fidelity, gains stem mainly from dissecting multi-entity interference rather than improved local arithmetic. Robustness experiments further reveal high sensitivity to surface-level cues with structured failures, including hallucination, omission, and role confusion. Together, these findings identify consistent multi-entity memory as a key bottleneck in long-context table generation, motivating diagnostic evaluation as a prerequisite for scalable, efficient, and reliable tabular summarization models.
+          </div>
           <p>
             Contributed to the development and evaluation of LLM-based systems for transforming long-form sports commentary into structured statistical tables.
           </p>
