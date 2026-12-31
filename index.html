@@ -13,9 +13,9 @@
     <link rel="preload" href="states.svg" as="image" />
     <style>
       :root {
-        --accent: #244e7a;
-        --accent-soft: rgba(36, 78, 122, 0.06);
-        --accent-border: rgba(36, 78, 122, 0.22);
+        --accent: #8c1d40;
+        --accent-soft: rgba(140, 29, 64, 0.06);
+        --accent-border: rgba(140, 29, 64, 0.22);
         --asu-maroon: #8c1d40;
         --asu-gold: #ffc627;
         --umd-red: #e21833;
@@ -66,7 +66,7 @@
 
       .text-link:hover,
       .text-link:focus-visible {
-        color: #16324f;
+        color: var(--umd-red);
       }
 
       button,
@@ -206,7 +206,7 @@
       }
 
       .accent {
-        color: var(--accent);
+        color: var(--umd-red);
       }
 
       .mobile-break {
@@ -251,14 +251,14 @@
       .button:hover,
       .button:focus-visible {
         transform: translateY(-1px);
-        border-color: rgba(36, 78, 122, 0.45);
+        border-color: rgba(140, 29, 64, 0.4);
         outline: none;
       }
 
       .button.primary {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #ffffff;
+        border-color: var(--asu-maroon);
+        background: var(--asu-maroon);
+        color: var(--asu-gold);
       }
 
       .button.ghost {
@@ -378,7 +378,7 @@
       }
 
       .card.blue {
-        border-left: 5px solid var(--accent);
+        border-left: 5px solid var(--blue);
       }
 
       .card.teal {
@@ -390,11 +390,11 @@
       }
 
       .card.maroon {
-        border-left: 5px solid var(--accent);
+        border-left: 5px solid var(--asu-maroon);
       }
 
       .card.red {
-        border-left: 5px solid #64748b;
+        border-left: 5px solid var(--umd-red);
       }
 
       .card-abstract {
@@ -406,6 +406,17 @@
         color: #334155;
         font-size: 0.82rem;
         line-height: 1.55;
+      }
+
+      .card-abstract p {
+        margin: 0 0 8px;
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+      }
+
+      .card-abstract p:last-child {
+        margin-bottom: 0;
       }
 
       .card-abstract strong {
@@ -427,6 +438,17 @@
         color: #334155;
         font-size: 0.94rem;
         line-height: 1.65;
+      }
+
+      .summary-abstract p {
+        margin: 0 0 10px;
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+      }
+
+      .summary-abstract p:last-child {
+        margin-bottom: 0;
       }
 
       .summary-abstract strong {
@@ -1177,7 +1199,7 @@
           </p>
           <div class="grid two">
             <!-- Visual Simile Generation -->
-            <button class="card blue" type="button" data-page-target="paper-image-metaphors">
+            <button class="card gold" type="button" data-page-target="paper-image-metaphors">
               <span class="tagline">
                 May 2026 &bull; Accepted Paper, 15th ICLR
               </span>
@@ -1205,7 +1227,7 @@
               </div>
             </button>
             <!-- Moneyball -->
-            <button class="card blue" type="button" data-page-target="paper-moneyball">
+            <button class="card teal" type="button" data-page-target="paper-moneyball">
               <span class="tagline">
                 Jan 2026 &bull; Findings Paper, 64th ACL
               </span>
@@ -1283,13 +1305,18 @@
                 <h3>
                   Developing an LLM-Based Agent for URL Phishing Detection
                 </h3>
-                <p>
-                  Formulated phishing detection as sequential active evidence
-                  acquisition across 6 offline security families over 413,030
-                  canonical URLs. Diagnosed stopping errors via 884 counterfactual
-                  branches and built a bounded RSI loop plus trajectory preference
-                  optimization (TPO) for policy adaptation.
-                </p>
+                <div class="card-abstract">
+                  <strong>Abstract</strong>
+                  <p>
+                    Phishing remains one of the most persistent threats on the web, with approximately 3.8 million attacks reported in 2025. Over time, phishing-detection methods have used increasingly rich forms of evidence to determine whether a URL is phishing or legitimate. Traditional classifiers have relied on features extracted from URLs, webpages, and network infrastructure, while more recent work has used large language models (LLMs) to reason over different forms of security evidence. LLM-based agents take this a step further by allowing the model to interact with tools and gather information as part of the detection process. This autonomy, however, introduces another decision: what evidence should the agent gather, and when does it have enough to classify the URL? Gathering too little may lead to an incorrect classification, while gathering information that does not change the decision adds unnecessary cost. This work focuses on that tradeoff and asks whether an LLM-based agent can determine how much evidence it needs before making a phishing-detection decision.
+                  </p>
+                  <p>
+                    To answer this question, we develop an LLM-based agent that approaches URL phishing detection as an investigation rather than a single-step classification. Given a URL, the agent can request evidence from six sources&mdash;URL, webpage, DNS, RDAP, TLS, and IP information&mdash;one at a time. After each request, it decides whether to gather additional evidence or stop and classify the URL as phishing or legitimate. Evidence acquisition therefore becomes part of the detection process itself rather than a fixed preprocessing step. We analyze the resulting execution trajectories to identify failures in evidence selection, stopping, belief formation, and final decision-making, and use these findings to refine the agent&rsquo;s acquisition and stopping strategy.
+                  </p>
+                  <p>
+                    The development process progressively separates evidence selection, evidence sufficiency, persistent belief, and final-decision consistency. We then freeze the underlying investigation architecture and represent further improvements as bounded changes to a configurable policy <em>&tau;</em>. A recursive policy-improvement loop observes trajectories, diagnoses weaknesses, proposes one bounded policy modification, evaluates the candidate, and either retries after failure or promotes the candidate as the next base policy. Historical development cases are retired before this process, recursive-improvement generations use fresh URL cases, and a balanced 1,000-case test set remains sealed until the final policy is frozen. The final evaluation compares the recursively improved policy with simpler URL-only, fixed-sequential, and earlier agentic baselines under the same offline evidence environment.
+                  </p>
+                </div>
                 <div class="chips">
                   <span class="chip">
                     Agentic AI
@@ -1359,7 +1386,7 @@
                   </span>
                 </div>
               </button>
-              <button class="card blue" type="button" data-page-target="mtl-perception">
+              <button class="card maroon" type="button" data-page-target="mtl-perception">
                 <span class="tagline">
                   Medical AI
                 </span>
@@ -1808,6 +1835,18 @@
           <h2>
             R. Baral | Manuscript in Preparation
           </h2>
+          <div class="summary-abstract">
+            <strong>Abstract</strong>
+            <p>
+              Phishing remains one of the most persistent threats on the web, with approximately 3.8 million attacks reported in 2025. Over time, phishing-detection methods have used increasingly rich forms of evidence to determine whether a URL is phishing or legitimate. Traditional classifiers have relied on features extracted from URLs, webpages, and network infrastructure, while more recent work has used large language models (LLMs) to reason over different forms of security evidence. LLM-based agents take this a step further by allowing the model to interact with tools and gather information as part of the detection process. This autonomy, however, introduces another decision: what evidence should the agent gather, and when does it have enough to classify the URL? Gathering too little may lead to an incorrect classification, while gathering information that does not change the decision adds unnecessary cost. This work focuses on that tradeoff and asks whether an LLM-based agent can determine how much evidence it needs before making a phishing-detection decision.
+            </p>
+            <p>
+              To answer this question, we develop an LLM-based agent that approaches URL phishing detection as an investigation rather than a single-step classification. Given a URL, the agent can request evidence from six sources&mdash;URL, webpage, DNS, RDAP, TLS, and IP information&mdash;one at a time. After each request, it decides whether to gather additional evidence or stop and classify the URL as phishing or legitimate. Evidence acquisition therefore becomes part of the detection process itself rather than a fixed preprocessing step. We analyze the resulting execution trajectories to identify failures in evidence selection, stopping, belief formation, and final decision-making, and use these findings to refine the agent&rsquo;s acquisition and stopping strategy.
+            </p>
+            <p>
+              The development process progressively separates evidence selection, evidence sufficiency, persistent belief, and final-decision consistency. We then freeze the underlying investigation architecture and represent further improvements as bounded changes to a configurable policy <em>&tau;</em>. A recursive policy-improvement loop observes trajectories, diagnoses weaknesses, proposes one bounded policy modification, evaluates the candidate, and either retries after failure or promotes the candidate as the next base policy. Historical development cases are retired before this process, recursive-improvement generations use fresh URL cases, and a balanced 1,000-case test set remains sealed until the final policy is frozen. The final evaluation compares the recursively improved policy with simpler URL-only, fixed-sequential, and earlier agentic baselines under the same offline evidence environment.
+            </p>
+          </div>
           <p>
             Formulated phishing detection as sequential active evidence acquisition over 6 offline security families (<code>URL</code>, <code>Webpage</code>, <code>DNS</code>, <code>RDAP</code>, <code>TLS</code>, <code>IP</code>), integrating trajectory-level error diagnosis, bounded recursive self-improvement (RSI), and trajectory preference optimization (TPO).
           </p>
